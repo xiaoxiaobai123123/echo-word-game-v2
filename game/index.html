@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECHO DUEL — outword the rival</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app" aria-label="ECHO DUEL: a word-chain duel against RIV">
+  <!-- START SCREEN -->
+  <section id="screen-start" class="screen">
+    <p class="kicker">A WORD GAME WITH AN ECHO — AND A RIVAL</p>
+    <h1>ECHO DUEL</h1>
+    <p class="tagline">Every answer must start with the last two letters of the word before it — and you share the chain with <strong>RIV</strong>, a rival who plays back.</p>
+    <div class="rules">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>Echo the ending.</strong> If the word is TIGER, your word must start with <b>ER</b> — like ERMINE.</li>
+        <li><strong>You duel RIV.</strong> You play a word, then RIV answers on the same chain. RIV talks while it plays — and sometimes it stalls, or gets stuck.</li>
+        <li><strong>Bank it or risk it.</strong> Points you earn sit AT RISK. Press <b>BANK</b> to lock them in (bank on a streak of 3+ for a +15 bonus). Lose a life and your at-risk points vanish.</li>
+        <li><strong>Beat the clock.</strong> Every turn gives you seconds; a timeout costs a life. Three lives, then the duel ends.</li>
+        <li><strong>Win the duel.</strong> The duel runs 24 words — or ends early on a 12-word chain. Outscore RIV and you win — end a word on the chain's first two letters for a +25 LOOP bonus.</li>
+        <li><strong>Stuck? Go WILD.</strong> Once per chain, WILD lets your next word start with just the last <i>one</i> letter — your escape hatch out of a dead end.</li>
+      </ol>
+      <p class="controls"><strong>Controls:</strong> type a word, press <kbd>Enter</kbd> to play it · <kbd>B</kbd> bank your points · <kbd>H</kbd> hint (−5 pts, 3 per round) · <kbd>W</kbd> arm WILD · <kbd>P</kbd> pass for a fresh start word · <kbd>?</kbd> show these rules again.</p>
+    </div>
+    <button id="btn-start" class="big">Duel RIV</button>
+    <p class="best" id="best-line"></p>
+  </section>
+
+  <!-- PLAY SCREEN -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-item"><span class="label">BANKED</span><span id="hud-banked" class="value gold">0</span></div>
+      <div class="hud-item"><span class="label">AT RISK</span><span id="hud-risk" class="value risk">0</span></div>
+      <div class="hud-item"><span class="label">RIV</span><span id="hud-rival" class="value rival">0</span></div>
+      <div class="hud-item"><span class="label">STREAK</span><span id="hud-streak" class="value">0</span></div>
+      <div class="hud-item"><span class="label">LEVEL</span><span id="hud-level" class="value">1</span></div>
+      <div class="hud-item"><span class="label">WORDS</span><span id="hud-words" class="value">0/24</span></div>
+      <div class="hud-item"><span class="label">LIVES</span><span id="hud-lives" class="value">♥♥♥</span></div>
+    </header>
+    <p class="category">Category: <strong id="category-name">Animals</strong> · <span id="turn-note">Your turn — type a word.</span></p>
+    <p class="taunt"><span class="taunt-name">RIV</span><span id="rival-taunt">“I let you start. Enjoy it.”</span></p>
+    <div class="chain" id="chain" aria-label="The word chain so far"></div>
+    <div class="need">
+      <span class="need-label">Your word must start with</span>
+      <span id="need-bigram" class="bigram">ER</span>
+    </div>
+    <div class="timer"><div id="timer-bar"></div></div>
+    <form id="answer-form" autocomplete="off">
+      <input id="answer" type="text" placeholder="Type a word…" maxlength="12" aria-label="Your word">
+      <button type="submit" class="big">Play it</button>
+    </form>
+    <div class="actions">
+      <button id="btn-bank" type="button" class="bank">BANK IT</button>
+      <button id="btn-hint" type="button">Hint (−5)</button>
+      <button id="btn-wild" type="button">WILD ×1</button>
+      <button id="btn-pass" type="button">Pass — fresh start</button>
+      <button id="btn-how" type="button">How to play</button>
+    </div>
+    <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- END SCREEN -->
+  <section id="screen-end" class="screen hidden">
+    <p class="kicker">DUEL OVER</p>
+    <h1 id="end-headline">YOU OUTWORDED RIV!</h1>
+    <p id="end-score" class="end-score">0 — 0</p>
+    <p class="tagline" id="end-summary"></p>
+    <div class="rules">
+      <h2>Your best chain</h2>
+      <p id="end-chain" class="end-chain"></p>
+    </div>
+    <button id="btn-again" class="big">Duel again</button>
+    <p class="best" id="end-best"></p>
+  </section>
+</main>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

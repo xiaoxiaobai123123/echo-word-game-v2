@@ -1,0 +1,84 @@
+/* ECHO DUEL: warm paper-and-ink look, big type, everything readable at a
+   glance. Your words are gold; RIV's are coral; banked points are safe. */
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: #101828;
+  color: #f4f1e6;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex;
+  justify-content: center;
+}
+#app { width: min(880px, 100%); padding: 12px 24px 24px; }
+.hidden { display: none !important; }
+.screen { text-align: center; }
+.kicker { letter-spacing: .35em; color: #ffd166; font-weight: 700; font-size: 14px; margin: 8px 0 0; }
+h1 { font-size: 60px; line-height: 1; margin: 6px 0 4px; letter-spacing: .06em; color: #ffd166; }
+.tagline { font-size: 18px; color: #d7dce6; margin: 4px 0 14px; }
+.tagline strong { color: #fb7185; }
+.rules {
+  text-align: left; background: #1a2436; border: 1px solid #2c3a52;
+  border-radius: 14px; padding: 12px 20px; margin: 0 auto 14px; max-width: 660px;
+}
+.rules h2 { margin: 0 0 6px; font-size: 17px; color: #ffd166; }
+.rules ol { margin: 0; padding-left: 22px; line-height: 1.5; font-size: 15px; }
+.rules li { margin-bottom: 3px; }
+.controls { font-size: 14px; color: #9aa7bd; line-height: 1.55; }
+kbd { background: #2c3a52; border-radius: 5px; padding: 1px 7px; font-family: inherit; }
+button {
+  font: inherit; cursor: pointer; color: #101828; background: #ffd166;
+  border: none; border-radius: 10px; padding: 10px 18px; font-weight: 700;
+}
+button:hover { filter: brightness(1.08); }
+button:disabled { opacity: .45; cursor: default; filter: none; }
+button.big { font-size: 20px; padding: 14px 30px; }
+.best { color: #9aa7bd; font-size: 15px; }
+.hud { display: flex; justify-content: center; gap: 26px; margin: 4px 0 10px; flex-wrap: wrap; }
+.hud-item { display: flex; flex-direction: column; }
+.hud-item .label { font-size: 11px; letter-spacing: .18em; color: #9aa7bd; }
+.hud-item .value { font-size: 25px; font-weight: 800; }
+.hud-item .value.gold { color: #ffd166; }
+.hud-item .value.risk { color: #fbbf24; }
+.hud-item .value.rival { color: #fb7185; }
+.category { font-size: 17px; margin: 0 0 8px; }
+.category strong { color: #ffd166; }
+#turn-note { color: #9aa7bd; }
+.taunt { font-size: 16px; margin: 0 0 12px; color: #fda4af; font-style: italic; min-height: 22px; }
+.taunt-name {
+  font-style: normal; font-weight: 800; color: #101828; background: #fb7185;
+  border-radius: 6px; padding: 1px 8px; margin-right: 8px; font-size: 14px;
+  letter-spacing: .08em;
+}
+.taunt.thinking { color: #9aa7bd; }
+.chain { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; min-height: 44px; }
+.chain .word {
+  background: #1a2436; border: 1px solid #2c3a52; border-radius: 9px;
+  padding: 8px 13px; font-size: 19px; font-weight: 700; text-transform: uppercase;
+}
+.chain .word.seed { border-color: #ffd166; color: #ffd166; }
+.chain .word.you { background: #ffd166; color: #101828; border-color: #ffd166; }
+.chain .word.rival { background: #2e1a26; color: #fb7185; border-color: #fb7185; }
+.chain .word:last-child { outline: 2px solid #f4f1e6; outline-offset: 1px; }
+.need { margin-bottom: 10px; }
+.need-label { font-size: 16px; color: #9aa7bd; margin-right: 8px; }
+.bigram { font-size: 44px; font-weight: 900; color: #ffd166; letter-spacing: .12em; }
+.timer { height: 10px; background: #1a2436; border-radius: 6px; overflow: hidden; margin: 0 auto 16px; max-width: 560px; }
+#timer-bar { height: 100%; width: 100%; background: #4ade80; transition: width .2s linear; }
+#answer-form { display: flex; gap: 10px; justify-content: center; margin-bottom: 12px; }
+#answer {
+  font: inherit; font-size: 22px; text-transform: uppercase; text-align: center;
+  background: #1a2436; color: #f4f1e6; border: 2px solid #2c3a52; border-radius: 10px;
+  padding: 12px 16px; width: min(320px, 60vw); outline: none;
+}
+#answer:focus { border-color: #ffd166; }
+.actions { display: flex; gap: 10px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+.actions button { background: #2c3a52; color: #f4f1e6; font-weight: 600; }
+.actions button.bank { background: #ffd166; color: #101828; font-weight: 800; }
+.feedback { font-size: 18px; min-height: 28px; margin: 6px 0; }
+.feedback.good { color: #4ade80; }
+.feedback.bad { color: #f87171; }
+.feedback.info { color: #9aa7bd; }
+#end-headline { font-size: 44px; }
+.end-score { font-size: 56px; font-weight: 900; color: #ffd166; margin: 6px 0; }
+.end-chain { font-size: 18px; line-height: 1.8; text-transform: uppercase; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
